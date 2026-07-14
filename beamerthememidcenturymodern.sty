@@ -24,6 +24,7 @@
 \setbeamersize{text margin left=2em, text margin right=2em}
 
 \RequirePackage{calc}
+\RequirePackage{graphicx}
 \RequirePackage{tikz}
 \RequirePackage{fontspec}
 \RequirePackage{hyperref}
@@ -156,6 +157,19 @@
 \newlength{\mcmFrameTitleLeft}
 \setlength{\mcmFrameTitleLeft}{0.35cm}
 
+\newlength{\mcmFrameTitleLogoHeight}
+\setlength{\mcmFrameTitleLogoHeight}{0.6cm}
+
+% Logo shown on regular frame title bars.
+\newcommand{\mcmFrameTitleLogo}{logos/iie-text-white.png}
+
+% Place the frame logo on the same vertical centre line as the title text.
+\newcommand{\mcmFrameTitleLogoNode}{%
+  \node[anchor=east, inner sep=0pt]
+    at ([xshift=-0.55cm, yshift=-0.55cm]current page.north east)
+    {\includegraphics[height=\mcmFrameTitleLogoHeight]{\mcmFrameTitleLogo}};%
+}
+
 \setbeamertemplate{frametitle}{%
   \nointerlineskip
   \begin{beamercolorbox}[%
@@ -164,10 +178,13 @@
       leftskip=\mcmFrameTitleLeft, rightskip=0.4cm]{frametitle}%
     \vbox to 1.10cm{%
       \vfil
-      \usebeamerfont{frametitle}\mcmTitleFormat{\insertframetitle}%
-      \ifx\insertframesubtitle\@empty\else
-        \hspace{0.4em}{\small\color{mcmPrimaryAccent!70}\insertframesubtitle}%
-      \fi
+      \hbox to \dimexpr\paperwidth-\mcmFrameTitleLeft-4.0cm\relax{%
+        \usebeamerfont{frametitle}\mcmTitleFormat{\insertframetitle}%
+        \ifx\insertframesubtitle\@empty\else
+          \hspace{0.4em}{\small\color{mcmPrimaryAccent!70}\insertframesubtitle}%
+        \fi
+        \hfil
+      }%
       \vfil
     }%
   \end{beamercolorbox}%
@@ -176,6 +193,7 @@
     \fill[mcmPrimaryFg]
       ([yshift=-1.10cm]current page.north west)
       rectangle ([yshift=-1.10cm - 0.8pt]current page.north east);
+    \mcmFrameTitleLogoNode
   \end{tikzpicture}%
 }
 
@@ -331,6 +349,27 @@
 % ---------------------------------------------------------------------------
 % SECTION PAGE
 % ---------------------------------------------------------------------------
+\newlength{\mcmSectionPageLogoHeight}
+\setlength{\mcmSectionPageLogoHeight}{0.62cm}
+
+\newlength{\mcmSubsectionPageTopYShift}
+\setlength{\mcmSubsectionPageTopYShift}{-0.85cm}
+
+% Logo shown on section and subsection divider pages.
+\newcommand{\mcmSectionPageLogo}{logos/iie.png}
+
+\newcommand{\mcmSectionPageLogoTopNode}{%
+  \node[anchor=north east, inner sep=0pt]
+    at ([xshift=-0.55cm, yshift=-0.38cm]current page.north east)
+    {\includegraphics[height=\mcmSectionPageLogoHeight]{\mcmSectionPageLogo}};%
+}
+
+\newcommand{\mcmSubsectionPageLogoNode}{%
+  \node[anchor=east, inner sep=0pt]
+    at ([xshift=-0.55cm, yshift=\mcmSubsectionPageTopYShift]current page.north east)
+    {\includegraphics[height=\mcmSectionPageLogoHeight]{\mcmSectionPageLogo}};%
+}
+
 \setbeamertemplate{section page}{%
   \begin{tikzpicture}[remember picture, overlay]
     \fill[mcmBg]
@@ -349,6 +388,7 @@
           align=left, inner sep=0pt]
       at ([xshift=1.1cm, yshift=-0.55cm]current page.west)
       {{\usebeamerfont{title}\color{mcmPrimary}\insertsection}};
+    \mcmSectionPageLogoTopNode
   \end{tikzpicture}%
 }
 
@@ -362,10 +402,11 @@
     \fill[mcmPrimary]
       (current page.north west)
       rectangle ([yshift=-0.18cm]current page.north east);
-    \node[anchor=north west, inner sep=0pt,
+    \node[anchor=west, inner sep=0pt,
           font=\small, text=mcmPrimary!50]
-      at ([xshift=1.1cm, yshift=-0.38cm]current page.north west)
+      at ([xshift=1.1cm, yshift=\mcmSubsectionPageTopYShift]current page.north west)
       {\insertsection\ \textbf{/}};
+    \mcmSubsectionPageLogoNode
     \node[anchor=west, text width=0.80\paperwidth,
           align=left, inner sep=0pt]
       at ([xshift=1.1cm, yshift=0.4cm]current page.west)
@@ -465,7 +506,7 @@
       }
     \end{tikzpicture}%
   \fi
-  
+
   % Title text
   \begin{tikzpicture}[remember picture, overlay]
     \node[anchor=east, text width=0.9\paperwidth, align=flush right, inner sep=0pt]
